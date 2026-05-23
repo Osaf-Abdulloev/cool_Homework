@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/forms.css' %}">
+</head>
+<body>
+    <header>
+        {% if request.user.is_authenticated %}
+            <div>
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'logout' %}">logout</a>
+            </div>
+            <p>Hello {{request.user}}</p>
+        {% else %}
+            <div>
+                <a href="{% url 'register' %}">Register</a>
+                <a href="{% url 'emailconfirm' %}">Confirm Email befor login!!!</a>
+                <a href="{% url 'login' %}">Login</a>
+            </div>
+        {% endif %}
+    </header>
+
+    {% block main %}
+        <p>☻</p>
+    {% endblock %}</body>
+</html>

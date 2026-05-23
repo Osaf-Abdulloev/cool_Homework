@@ -1,0 +1,246 @@
+{% extends "yni/base.html" %}
+
+{% block main %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    body{
+        background:#f7f3ed;
+        font-family:'DM Mono', monospace;
+    }
+
+    .edit-wrapper{
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        padding:40px 20px;
+        animation:fadeIn 1s ease;
+    }
+
+    .edit-card{
+        width:100%;
+        max-width:850px;
+        background:#fffdf9;
+        border:1px solid rgba(184,76,43,0.15);
+        border-radius:30px;
+        padding:50px;
+        box-shadow:
+        0 10px 30px rgba(0,0,0,0.05),
+        0 4px 10px rgba(184,76,43,0.05);
+        position:relative;
+        overflow:hidden;
+    }
+
+    .edit-card::before{
+        content:"";
+        position:absolute;
+        width:320px;
+        height:320px;
+        border-radius:50%;
+        background:rgba(184,76,43,0.05);
+        top:-150px;
+        right:-100px;
+        animation:float 8s infinite ease-in-out;
+    }
+
+    .title{
+        font-size:34px;
+        color:#1d1d1d;
+        margin-bottom:40px;
+        position:relative;
+        z-index:2;
+    }
+
+    .title span{
+        color:#b84c2b;
+    }
+
+    form{
+        display:flex;
+        flex-direction:column;
+        gap:25px;
+        position:relative;
+        z-index:2;
+    }
+
+    .input-box{
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+    }
+
+    label{
+        color:#b84c2b;
+        font-size:13px;
+        letter-spacing:2px;
+        text-transform:uppercase;
+    }
+
+    input{
+        width:100%;
+        padding:18px 20px;
+        border:none;
+        border-radius:18px;
+        background:#f5f1ea;
+        font-family:'DM Mono', monospace;
+        font-size:15px;
+        color:#222;
+        transition:0.35s ease;
+        outline:none;
+    }
+
+    input:focus{
+        background:#fff;
+        box-shadow:0 0 0 2px rgba(184,76,43,0.25);
+        transform:translateY(-2px);
+    }
+
+    input[type="file"]{
+        padding:14px;
+        cursor:pointer;
+    }
+
+    .preview{
+        margin-top:10px;
+    }
+
+    .preview img{
+        width:140px;
+        height:140px;
+        object-fit:cover;
+        border-radius:20px;
+        border:2px solid rgba(184,76,43,0.15);
+        transition:0.4s ease;
+    }
+
+    .preview img:hover{
+        transform:scale(1.03);
+    }
+
+    button{
+        margin-top:10px;
+        border:none;
+        background:#b84c2b;
+        color:white;
+        padding:18px;
+        border-radius:18px;
+        font-family:'DM Mono', monospace;
+        font-size:15px;
+        cursor:pointer;
+        transition:0.35s ease;
+        letter-spacing:1px;
+    }
+
+    button:hover{
+        transform:translateY(-4px);
+        background:#9f3f22;
+        box-shadow:0 10px 20px rgba(184,76,43,0.25);
+    }
+
+    @keyframes fadeIn{
+        from{
+            opacity:0;
+            transform:translateY(20px);
+        }
+        to{
+            opacity:1;
+            transform:translateY(0);
+        }
+    }
+
+    @keyframes float{
+        0%{
+            transform:translateY(0px);
+        }
+        50%{
+            transform:translateY(20px);
+        }
+        100%{
+            transform:translateY(0px);
+        }
+    }
+
+    @media(max-width:700px){
+
+        .edit-card{
+            padding:35px 25px;
+        }
+
+        .title{
+            font-size:26px;
+        }
+
+    }
+
+</style>
+
+<div class="edit-wrapper">
+
+    <div class="edit-card">
+
+        <h1 class="title">
+            Edit <span>Profile</span>
+        </h1>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="input-box">
+                <label>Username</label>
+                <input type="text" name="username" value="{{ us.username }}">
+            </div>
+
+            <div class="input-box">
+                <label>Email</label>
+                <input type="email" name="email" value="{{ us.email }}">
+            </div>
+
+            <div class="input-box">
+                <label>Age</label>
+                <input type="number" name="age" value="{{ us.age }}">
+            </div>
+
+            <div class="input-box">
+                <label>Phone</label>
+                <input type="text" name="phone" value="{{ us.phone }}">
+            </div>
+
+            <div class="input-box">
+                <label>Address</label>
+                <input type="text" name="adress" value="{{ us.adress }}">
+            </div>
+
+            <div class="input-box">
+                <label>Profile Image</label>
+                <input type="file" name="img">
+
+                {% if us.img %}
+                <div class="preview">
+                    <img src="{{ us.img.url }}" alt="profile">
+                </div>
+                {% endif %}
+            </div>
+
+            <button type="submit">
+                SAVE CHANGES
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

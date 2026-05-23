@@ -1,0 +1,29 @@
+{% extends "acc/baseform.html" %}
+{% block main %}
+    <form action="" method="post">
+        {% csrf_token %}
+        
+        <select name="user" required>
+            <option value="">Choose student</option>
+        
+            {% for i in us %}
+                <option value="{{ i.id }}">
+                    {{ i.username }}
+                </option>
+            {% endfor %}
+        </select><br><br>
+
+        <select name="course" required>
+            <option value="">Choose course</option>
+        
+            {% for i in c %}
+                <option value="{{ i.id }}">
+                    {{ i.name }}
+                </option>
+            {% endfor %}
+        </select><br><br>
+        
+        <button type="submit">Enroll</button>
+        
+    </form>
+{% endblock  %}

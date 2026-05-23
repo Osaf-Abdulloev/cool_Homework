@@ -1,0 +1,24 @@
+{% extends "acc/baseform.html" %}
+{% block main %}
+    <form action="" method="post">
+        {% csrf_token %}
+        <label for="name">Name</label><br>
+         <input type="text" name="name" value="{{c.name}}" id=""><br><br>
+        
+        <select name="teacher" required>
+            <option value="">Change Teacher</option>
+        
+            {% for i in us %}
+                <option value="{{ i.id }}">
+                    {{ i.username }}
+                </option>
+            {% endfor %}
+        </select><br><br>
+        
+        <label for="price">price</label><br>
+         <input type="number" value="{{c.price}}" name="price" id=""><br><br>
+        
+        <button type="submit">Edit</button>
+        
+    </form>
+{% endblock  %}

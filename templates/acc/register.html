@@ -1,0 +1,36 @@
+{% extends "acc/baseform.html" %}
+{% block main %}
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label for="username">Username</label><br>
+         <input type="text" name="username" id=""><br><br>
+        
+        <label for="password1">password1</label><br>
+         <input type="text" name="password1" id=""><br><br>
+        
+        <label for="password2">Try password</label><br>
+         <input type="text" name="password2" id=""><br><br>
+        
+        <label for="email">email</label><br>
+         <input type="email" name="email" id=""><br><br>
+        
+        <label for="age">age</label><br>
+         <input type="number" name="age" id=""><br><br>
+        
+        <label for="phone">phone</label><br>
+         <input type="text" name="phone" id=""><br><br>
+        
+        <label for="adress">adress</label><br>
+         <input type="text" name="adress" id=""><br><br>
+        
+        <label for="img">img</label><br>
+         <input type="file" name="img" id=""><br><br>
+        
+        {% if eror %}
+            <p>{{eror}}</p>
+        {% endif %}
+        
+        <button type="submit">Register</button>
+    </form>
+{% endblock  %}

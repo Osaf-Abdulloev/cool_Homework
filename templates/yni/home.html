@@ -1,0 +1,54 @@
+{% extends "yni/base.html" %}
+{% block title %}Courses{% endblock %}
+
+{% block main %}
+
+    <div class="page-header">
+        <h1 class="page-title">All <em>Courses</em></h1>
+        <span class="page-count">{{ c|length }} total</span>
+    </div>
+
+    {% if c %}
+        <div class="cards-grid">
+            {% for i in c %}
+            <div class="card">
+
+                <span class="card-num">{{ forloop.counter|stringformat:"02d" }}</span>
+
+                <h2 class="card-title">{{ i.name }}</h2>
+
+                <div class="card-fields">
+                    <div class="card-field">
+                        <span class="field-label">Teacher</span>
+                        <span class="field-value">{{ i.teacher }}</span>
+                    </div>
+                    <div class="card-field">
+                        <span class="field-label">Price</span>
+                        <span class="field-value">{{ i.price }}</span>
+                    </div>
+                </div>
+
+                <div class="card-actions">
+                    <a href="{% url 'edit_course' i.id %}" class="btn btn-edit">
+                        <span class="btn-inner">Edit</span>
+                    </a>
+                    <a href="{% url 'delete_course' i.id %}" class="btn btn-del">
+                        <span class="btn-inner">Delete</span>
+                    </a>
+                    <a href="{% url 'join' i.id %}" class="btn btn-del">
+                        <span class="btn-inner">join</span>
+                    </a>
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+
+    {% else %}
+        <div class="page-empty">
+            <span class="page-empty-icon">☻</span>
+            <span class="page-empty-text">No courses yet</span>
+        </div>
+    {% endif %}
+
+{% endblock %}

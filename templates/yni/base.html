@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dashboard{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/p.css' %}">
+</head>
+<body>
+
+    <header class="site-header">
+        {% if request.user.is_authenticated %}
+            <nav class="header-nav">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'create_course' %}">Create Course</a>
+                <a href="{% url 'enroll_st' %}">Enroll</a>
+                <a href="{% url 'all_st' %}">All Students</a>
+            </nav>
+            <div class="header-right">
+                <p class="header-greeting">Hello, {{ request.user }}</p>
+                <a href="{% url 'logout' %}" class="btn-logout">Logout</a>
+                <a href="{% url 'profile' request.user.id %}" class="btn-logout">profile</a>
+            </div>
+        {% else %}
+            <nav class="header-nav">
+                <a href="{% url 'register' %}">Register</a>
+                <a href="{% url 'emailconfirm' %}">Confirm Email</a>
+                <a href="{% url 'login' %}">Login</a>
+            </nav>
+        {% endif %}
+    </header>
+
+    <main class="page-main">
+        {% block main %}
+            <div class="page-empty">
+                <span class="page-empty-icon">☻</span>
+                <span class="page-empty-text">Nothing here yet</span>
+            </div>
+        {% endblock %}
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends "acc/baseform.html" %}
+{% block main %}
+    <form action="{% url 'emailconfirm' %}" method="post">
+        {% csrf_token %}
+
+        <label for="username">Username</label><br>
+         <input type="text" name="username" id=""><br><br>
+        
+        <label for="code">code</label><br>
+         <input type="text" name="code" id=""><br><br>
+        
+        {% if eror %}
+            <p>{{eror}}</p>
+        {% endif %}
+
+        <button type="submit">Confirm</button>
+    </form>
+{% endblock  %}

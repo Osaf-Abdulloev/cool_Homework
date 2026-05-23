@@ -1,0 +1,62 @@
+{% extends "yni/base.html" %}
+{% block title %}Students{% endblock %}
+
+{% block main %}
+
+    <div class="page-header">
+        <h1 class="page-title">Enrolled <em>Students</em></h1>
+        <span class="page-count">{{ st|length }} enrolled</span>
+    </div>
+
+    {% if st %}
+        <div class="cards-grid">
+            {% for i in st %}
+            <div class="card">
+
+                <span class="card-num">{{ forloop.counter|stringformat:"02d" }}</span>
+
+                <h2 class="card-title">{{ i.user.username }}</h2>
+
+                <div class="card-fields">
+                    <div class="card-field">
+                        <span class="field-label">Age</span>
+                        <span class="field-value">{{ i.user.age }}</span>
+                    </div>
+                    <div class="card-field">
+                        <span class="field-label">Email</span>
+                        <span class="field-value">{{ i.user.email }}</span>
+                    </div>
+                    <div class="card-field">
+                        <span class="field-label">Course</span>
+                        <span class="field-value">{{ i.course.name }}</span>
+                    </div>
+                </div>
+
+                <div class="card-actions">
+                    <a href="{% url 'add_grade' i.user.id %}" class="btn btn-edit">
+                        <span class="btn-inner">Add Grade</span>
+                    </a>
+                    <a href="{% url 'grade_user' i.user.id %}" class="btn">
+                        <span class="btn-inner">Grades</span>
+                    </a>
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+
+    {% else %}
+        <div class="page-empty">
+            <span class="page-empty-icon">☻</span>
+            <span class="page-empty-text">No students enrolled</span>
+        </div>
+    {% endif %}
+
+    {% if g.grade %}
+        <div class="grade-summary">
+            <span class="grade-summary-label">Average Grade</span>
+            <span class="grade-summary-value">{{ g.grade }}</span>
+        </div>
+    {% endif %}
+
+{% endblock %}
